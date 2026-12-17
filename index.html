@@ -3,44 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TikTok Fani</title>
+<title>Asa fani</title>
 <style>
 body{background:#000;color:#fff;font-family:Arial;margin:0;padding:15px}
 h1{text-align:center}
-input{width:100%;padding:12px;border-radius:10px;border:none;margin:15px 0;font-size:16px;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#111;border-radius:12px;overflow:hidden}
+.card{background:#111;border-radius:12px;overflow:hidden;max-width:400px;margin:0 auto}
 video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.info{padding:10px}
-.title{font-weight:bold;font-size:14px}
+.info{padding:10px;text-align:center}
+.title{font-weight:bold;font-size:16px}
 </style>
 </head>
 <body>
-<h1>🎵 TikTok Fani</h1>
-<input id="search" placeholder="Cari lagu..." oninput="cari()">
-<div class="grid" id="grid"></div>
-<script>
-const videos=[
-{id:1,title:"Fanie - jeritan luka",file:"Fanie-jeritan%20luka.mp4"},
-{id:2,title:"Mira - jeritan luka",file:"mira-jeritan%20luka.mp4"},
-{id:3,title:"Nafisa - jeritan luka",file:"nafisa-jeritan%20luka.mp4"},
-{id:4,title:"Fani - jeritan luka",file:"fani-jeritan%20luka.mp4"}
-];
-function render(list){
-const grid=document.getElementById("grid");
-grid.innerHTML="";
-list.forEach(v=>{
-const d=document.createElement("div");
-d.className="card";
-d.innerHTML='<video src="'+v.file+'" controls loop playsinline preload="metadata"></video><div class="info"><div class="title">'+v.title+'</div><div>👆 Tap untuk Play</div></div>';
-grid.appendChild(d);
-});
-}
-function cari(){
-const q=document.getElementById("search").value.toLowerCase();
-render(videos.filter(v=>v.title.toLowerCase().includes(q)));
-}
-render(videos);
-</script>
+<h1>🎵 Asa fani</h1>
+<div class="card">
+<video src="Fanie-jeritan%20luka.mp4" controls loop playsinline preload="metadata"></video>
+<div class="info"><div class="title">Fanie - jeritan luka</div><div>👆 Tap untuk Play</div></div>
+</div>
 </body>
 </html>
