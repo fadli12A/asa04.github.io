@@ -5,19 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Asa fani</title>
 <style>
-body{background:#000;color:#fff;font-family:Arial;margin:0;padding:15px}
-h1{text-align:center}
-.card{background:#111;border-radius:12px;overflow:hidden;max-width:400px;margin:0 auto}
+body{background:#000;color:#fff;font-family:Arial;margin:0;padding:15px;text-align:center}
+h1{margin:5px}
+.status{display:inline-block;padding:8px 16px;border-radius:20px;font-weight:bold;margin:10px;font-size:14px}
+.live{background:#ff0000;animation:kedip 1s infinite}
+.offline{background:#333;color:#aaa}
+@keyframes kedip{0%{opacity:1}50%{opacity:0.5}100%{opacity:1}}
+.card{background:#111;border-radius:12px;overflow:hidden;max-width:400px;margin:10px auto}
 video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
-.info{padding:10px;text-align:center}
+.info{padding:10px}
 .title{font-weight:bold;font-size:16px}
+button{padding:10px 15px;border:none;border-radius:10px;margin:5px;font-weight:bold;cursor:pointer}
+.btn-live{background:red;color:#fff}
+.btn-off{background:#333;color:#fff}
 </style>
 </head>
 <body>
 <h1>🎵 Asa fani</h1>
+
+<div id="status" class="status offline">⚫ OFFLINE</div><br>
+
+<button class="btn-live" onclick="setLive(true)">🔴 GO LIVE</button>
+<button class="btn-off" onclick="setLive(false)">⚫ OFF LIVE</button>
+
 <div class="card">
 <video src="Fanie-jeritan%20luka.mp4" controls loop playsinline preload="metadata"></video>
 <div class="info"><div class="title">Fanie - jeritan luka</div><div>👆 Tap untuk Play</div></div>
 </div>
+
+<script>
+function setLive(isLive){
+  let s=document.getElementById('status');
+  if(isLive){ s.className='status live'; s.textContent='🔴 SEDANG LIVE'; }
+  else{ s.className='status offline'; s.textContent='⚫ OFFLINE'; }
+}
+</script>
 </body>
 </html>
