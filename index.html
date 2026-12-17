@@ -12,22 +12,60 @@ h1{margin:5px}
 .offline{background:#333;color:#aaa}
 @keyframes kedip{0%{opacity:1}50%{opacity:0.5}100%{opacity:1}}
 .card{background:#111;border-radius:12px;overflow:hidden;max-width:400px;margin:10px auto}
-video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+video,img{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 .info{padding:10px}
-.title{font-weight:bold;font-size:16px}
+.title{font-weight:bold}
+.box{background:#111;border-radius:12px;max-width:400px;margin:15px auto;padding:12px;text-align:left}
+input,textarea{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:none;background:#222;color:#fff;box-sizing:border-box}
+button{padding:10px 15px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;background:#ff0050;color:#fff;width:100%;margin-top:5px}
+.post{background:#222;border-radius:10px;padding:10px;margin-top:10px}
+.post img,.post video{aspect-ratio:auto;max-height:300px;border-radius:8px}
+small{color:#aaa}
 </style>
 </head>
 <body>
 <h1>🎵 Asa fani</h1>
 <div id="status" class="status offline">⚫ OFFLINE</div>
+
 <div class="card">
 <video src="Fanie-jeritan%20luka.mp4" controls loop playsinline preload="metadata"></video>
 <div class="info"><div class="title">Fanie - jeritan luka</div><div>👆 Tap untuk Play</div></div>
 </div>
+
+<div class="box">
+<h3>💬 Kirim Pesan / Foto / Video</h3>
+<input id="nama" placeholder="Nama kamu...">
+<textarea id="pesan" placeholder="Tulis pesan..."></textarea>
+<input type="file" id="file" accept="image/*,video/*">
+<button onclick="kirim()">KIRIM 🚀</button>
+<div id="list"></div>
+</div>
+
 <script>
 if(window.location.search.includes('live=1')){
   let s=document.getElementById('status');
   s.className='status live'; s.textContent='🔴 SEDANG LIVE';
+}
+let data=JSON.parse(localStorage.getItem('asa_chat')||'[]');
+function tampil(){
+  document.getElementById('list').innerHTML=data.map(p=>`
+  <div class="post"><b>${p.nama}</b> <small>${p.waktu}</small><br>${p.pesan}<br>${p.media? (p.type=='video'? `<video src="${p.media}" controls></video>` : `<img src="${p.media}">`):''}</div>`).reverse().join('');
+}
+tampil();
+function kirim(){
+  let nama=document.getElementById('nama').value||'Anonim';
+  let pesan=document.getElementById('pesan').value;
+  let f=document.getElementById('file').files[0];
+  if(!pesan && !f) return alert('Isi pesan / pilih foto dulu!');
+  let waktu=new Date().toLocaleString('id-ID');
+  if(f){
+    let r=new FileReader();
+    r.onload=e=>{ data.push({nama,pesan,media:e.target.result,type:f.type.startsWith('video')?'video':'image',waktu}); localStorage.setItem('asa_chat',JSON.stringify(data)); tampil(); };
+    r.readAsDataURL(f);
+  } else {
+    data.push({nama,pesan,media:'',waktu}); localStorage.setItem('asa_chat',JSON.stringify(data)); tampil();
+  }
+  document.getElementById('pesan').value='';
 }
 </script>
 </body>
