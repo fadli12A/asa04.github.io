@@ -1,71 +1,150 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asa</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:Arial;overflow-x:hidden}
-.header{position:fixed;top:0;width:100%;z-index:10;text-align:center;padding:12px;background:linear-gradient(#000,transparent)}
-.header b{font-size:18px}
-.status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:5px}
-.live{background:red;animation:kedip 1s infinite}
-.offline{background:#333;color:#aaa}
-@keyframes kedip{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}
-.feed{padding-top:70px;padding-bottom:70px}
-.video-wrap{position:relative;max-width:420px;margin:0 auto 20px;background:#111;border-radius:12px;overflow:hidden}
-video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
-.side{position:absolute;right:10px;bottom:100px;display:flex;flex-direction:column;gap:15px;text-align:center;z-index:5}
-.side button{background:rgba(0,0,0,.6);border:none;color:#fff;width:50px;height:50px;border-radius:50%;font-size:22px;cursor:pointer}
-.side span{font-size:12px;display:block;margin-top:2px}
-.bottom{position:absolute;left:10px;right:60px;bottom:15px;text-align:left;z-index:5;text-shadow:0 1px 5px #000}
-.follow-btn{background:#ff0050;color:#fff;border:none;padding:7px 15px;border-radius:6px;font-weight:bold;margin-top:8px;cursor:pointer}
-.follow-btn.following{background:#fff;color:#000}
-.heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-size:90px;z-index:10;pointer-events:none;transition:.3s}
-.heart.show{transform:translate(-50%,-50%) scale(1.2)}
-.comments{background:#111;max-width:420px;margin:0 auto;padding:12px;border-radius:12px}
-.comments input{width:100%;padding:10px;border-radius:20px;border:none;background:#222;color:#fff;margin-top:8px}
-.c-item{background:#222;padding:8px 10px;border-radius:10px;margin-top:8px;text-align:left}
-.nav{position:fixed;bottom:0;width:100%;background:#000;border-top:1px solid #222;display:flex;justify-content:space-around;padding:12px;font-size:12px}
-.nav a{color:#fff;text-decoration:none;text-align:center}
-.nav b{font-size:20px;display:block}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obrolan Foto & Video</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .chat-container {
+      width: 100%;
+      max-width: 450px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 85vh;
+    }
+    .chat-header {
+      background: #075e54;
+      color: white;
+      padding: 15px;
+      border-radius: 10px 10px 0 0;
+      font-weight: bold;
+    }
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #e5ddd5;
+    }
+    .message {
+      background: #dcf8c6;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 75%;
+      align-self: flex-end;
+      word-wrap: break-word;
+    }
+    .message img, .message video {
+      max-width: 100%;
+      border-radius: 5px;
+      margin-top: 5px;
+      display: block;
+    }
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      gap: 8px;
+      background: #f0f0f0;
+      border-radius: 0 0 10px 10px;
+      align-items: center;
+    }
+    .chat-input input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      outline: none;
+    }
+    .file-label {
+      cursor: pointer;
+      background: #128c7e;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 50%;
+      font-size: 16px;
+    }
+    button {
+      background: #075e54;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<div class="header"><b>🎵 Asa</b><br><span id="status" class="status offline">⚫ OFFLINE</span></div>
 
-<div class="feed">
-<div class="video-wrap">
-<video id="vid" src="Fanie-jeritan%20luka.mp4" loop playsinline preload="metadata" onclick="this.paused?this.play():this.pause()" ondblclick="like(true)"></video>
-<div class="heart" id="bigHeart">❤️</div>
-<div class="side">
-<button onclick="like(false)">❤️<span id="likeCount">1.2K</span></button>
-<button onclick="document.getElementById('komenInput').focus()">💬<span id="komenCount">128</span></button>
-<button onclick="share()">↗️<span>Share</span></button>
-<a href="https://meet.jit.si/Asa" style="text-decoration:none"><button>📹<span>Live</span></button></a>
-</div>
-<div class="bottom">
-<b>@asa</b><br>
-<span>Fanie - jeritan luka 🎵</span><br>
-<button id="followBtn" class="follow-btn" onclick="follow()">+ Follow</button>
-<div style="font-size:12px;margin-top:5px">👁️ 15.4K views • <a href="https://wa.me/6281234567890?text=Halo%20Asa!" style="color:#25D366">💬 Chat WA</a></div>
-</div>
-</div>
-
-<div class="comments">
-<b>💬 Komentar (128)</b>
-<div id="komenList"><div class="c-item"><b>@fani:</b> lagunya ngena banget 😭❤️</div><div class="c-item"><b>@mira:</b> keren asa! 🔥</div></div>
-<input id="komenInput" placeholder="Tambah komentar..." onkeydown="if(event.key==='Enter')tambahKomen()">
-</div>
-</div>
-
-<div class="nav">
-<a href="#"><b>🏠</b>Home</a>
-<a href="https://meet.jit.si/Asa"><b>🔴</b>Live</a>
-<a href="https://wa.me/6281234567890"><b>💬</b>Chat</a>
-<a href="#"><b>👤</b>Profil</a>
+<div class="chat-container">
+  <div class="chat-header">Ruang Obrolan</div>
+  <div class="chat-box" id="chatBox"></div>
+  <div class="chat-input">
+    <label for="mediaInput" class="file-label" title="Kirim Foto/Video">📎</label>
+    <input type="file" id="mediaInput" accept="image/*,video/*" style="display: none;">
+    <input type="text" id="textInput" placeholder="Ketik pesan...">
+    <button onclick="sendMessage()">Kirim</button>
+  </div>
 </div>
 
 <script>
-if(location.search.includes('live=1')){let s=document.getElementById
+  const chatBox = document.getElementById('chatBox');
+  const textInput = document.getElementById('textInput');
+  const mediaInput = document.getElementById('mediaInput');
+
+  function sendMessage() {
+    const text = textInput.value.trim();
+    const file = mediaInput.files[0];
+
+    if (!text && !file) return;
+
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'message';
+
+    if (text) {
+      const p = document.createElement('p');
+      p.style.margin = '0';
+      p.textContent = text;
+      msgDiv.appendChild(p);
+    }
+
+    if (file) {
+      const fileURL = URL.createObjectURL(file);
+      if (file.type.startsWith('image/')) {
+        const img = document.createElement('img');
+        img.src = fileURL;
+        msgDiv.appendChild(img);
+      } else if (file.type.startsWith('video/')) {
+        const video = document.createElement('video');
+        video.src = fileURL;
+        video.controls = true;
+        msgDiv.appendChild(video);
+      }
+    }
+
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    textInput.value = '';
+    mediaInput.value = '';
+  }
+
+  textInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+</script>
+
+</body>
+</html>
