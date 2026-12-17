@@ -37,7 +37,7 @@ const videos=[
 const feed=document.getElementById('feed');
 videos.forEach(v=>{
  const d=document.createElement('div');d.className='post';
- d.innerHTML=`<video src="fani-jeritan%20luka" loop muted playsinline preload="auto"></video><div class="overlay"></div><div class="tap">👆 Tap untuk Play</div><div class="heart">❤️</div><div class="info"><b>${v.user}</b><p>${v.cap}</p></div><div class="actions"><button class="act like">❤️</button><span class="count">${v.likes}</span><button class="act" onclick="alert('Komen dulu yuk!')">💬</button><span>45</span><button class="act" onclick="alert('Link disalin!')">↗️</button><span>12</span></div>`;
+ d.innerHTML=`<video src="fanie-jeritan%20luka" loop muted playsinline preload="auto"></video><div class="overlay"></div><div class="tap">👆 Tap untuk Play</div><div class="heart">❤️</div><div class="info"><b>${v.user}</b><p>${v.cap}</p></div><div class="actions"><button class="act like">❤️</button><span class="count">${v.likes}</span><button class="act" onclick="alert('Komen dulu yuk!')">💬</button><span>45</span><button class="act" onclick="alert('Link disalin!')">↗️</button><span>12</span></div>`;
  feed.appendChild(d);
  const vid=d.querySelector('video');const likeBtn=d.querySelector('.like');const count=d.querySelector('.count');const heart=d.querySelector('.heart');const tap=d.querySelector('.tap');
  let liked=false;
