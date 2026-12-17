@@ -8,8 +8,8 @@
 body{background:#000;overflow:hidden}
 .feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
 .post{height:100dvh;scroll-snap-align:start;position:relative;background:#000}
-video{width:100%;height:100%;object-fit:cover}
-.overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 40%)}
+video{width:100%;height:100%;object-fit:cover;background:#111}
+.overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 40%);pointer-events:none}
 .info{position:absolute;left:12px;bottom:20px;color:#fff;z-index:2;max-width:75%}
 .info b{font-size:17px}
 .info p{font-size:14px;margin-top:6px;line-height:1.4}
@@ -21,6 +21,7 @@ video{width:100%;height:100%;object-fit:cover}
 .top span{opacity:.6}.top span.on{opacity:1;border-bottom:2px solid #fff}
 .heart{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(0);font-size:90px;z-index:5;transition:.2s;pointer-events:none}
 .heart.show{transform:translate(-50%,-50%) scale(1.2)}
+.tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;background:rgba(0,0,0,.6);padding:10px 18px;border-radius:20px;z-index:3;font-size:14px}
 </style>
 </head>
 <body>
@@ -28,22 +29,24 @@ video{width:100%;height:100%;object-fit:cover}
 <div class="feed" id="feed"></div>
 <script>
 const videos=[
-{user:"@asa04",cap:"Hari pertama bikin TikTok sendiri! 🔥 #fyp",url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",likes:1240},
-{user:"@bandaaceh",cap:"Banda Aceh sore ini indah banget 🌅",url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",likes:892},
-{user:"@kamu",cap:"Coba fitur like, double tap videonya! ❤️",url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",likes:2105},
-{user:"@teman",cap:"Yang ini paling seru! Tonton sampe habis 😂",url:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",likes:567}
+{user:"@asa04",cap:"Hari pertama bikin TikTok sendiri! 🔥 #fyp",url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",likes:1240},
+{user:"@bandaaceh",cap:"Banda Aceh sore ini indah banget 🌅",url:"https://www.w3schools.com/html/mov_bbb.mp4",likes:892},
+{user:"@kamu",cap:"Coba fitur like, double tap videonya! ❤️",url:"https://www.w3schools.com/html/movie.mp4",likes:2105},
+{user:"@teman",cap:"Yang ini paling seru! Tonton sampe habis 😂",url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",likes:567}
 ];
 const feed=document.getElementById('feed');
 videos.forEach(v=>{
  const d=document.createElement('div');d.className='post';
- d.innerHTML=`<video src="${v.url}" loop muted playsinline></video><div class="overlay"></div><div class="heart">❤️</div><div class="info"><b>${v.user}</b><p>${v.cap}</p></div><div class="actions"><button class="act like">❤️</button><span class="count">${v.likes}</span><button class="act" onclick="alert('Komen dulu yuk!')">💬</button><span>45</span><button class="act" onclick="alert('Link disalin!')">↗️</button><span>12</span></div>`;
+ d.innerHTML=`<video src="${v.url}" loop muted playsinline preload="auto"></video><div class="overlay"></div><div class="tap">👆 Tap untuk Play</div><div class="heart">❤️</div><div class="info"><b>${v.user}</b><p>${v.cap}</p></div><div class="actions"><button class="act like">❤️</button><span class="count">${v.likes}</span><button class="act" onclick="alert('Komen dulu yuk!')">💬</button><span>45</span><button class="act" onclick="alert('Link disalin!')">↗️</button><span>12</span></div>`;
  feed.appendChild(d);
- const vid=d.querySelector('video');const likeBtn=d.querySelector('.like');const count=d.querySelector('.count');const heart=d.querySelector('.heart');
+ const vid=d.querySelector('video');const likeBtn=d.querySelector('.like');const count=d.querySelector('.count');const heart=d.querySelector('.heart');const tap=d.querySelector('.tap');
  let liked=false;
+ function play(){vid.play().then(()=>{tap.style.display='none'}).catch(()=>{})}
+ vid.addEventListener('click',()=>{if(vid.paused){play()}else{vid.pause()}});
  likeBtn.onclick=()=>{liked=!liked;likeBtn.classList.toggle('active',liked);count.textContent=liked?v.likes+1:v.likes};
  vid.addEventListener('dblclick',()=>{if(!liked)likeBtn.click();heart.classList.add('show');setTimeout(()=>heart.classList.remove('show'),600)});
 });
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{const vid=e.target.querySelector('video');if(e.isIntersecting){vid.play()}else{vid.pause()}})},{threshold:.6});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{const vid=e.target.querySelector('video');const tap=e.target.querySelector('.tap');if(e.isIntersecting){vid.play().then(()=>{tap.style.display='none'}).catch(()=>{})}else{vid.pause()}})},{threshold:.6});
 document.querySelectorAll('.post').forEach(p=>obs.observe(p));
 </script>
 </body>
